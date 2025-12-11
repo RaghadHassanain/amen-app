@@ -61,7 +61,7 @@ function SplashPage() {
         }}
       >
         <img 
-          src="/Ameenlogo1.png" 
+          src="/PHOTO-2025-12-11-18-38-46.jpg" 
           alt="Ameen Logo" 
           style={{
             maxWidth: '100%',

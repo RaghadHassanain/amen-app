@@ -152,7 +152,7 @@ select {
 
 .safe-area-bottom {
   padding-bottom: max(8px, var(--safe-area-inset-bottom, 8px));
-}
+  }
 
 .safe-area-inset {
   padding-top: var(--safe-area-inset-top);
@@ -217,7 +217,7 @@ button, a {
 
 ::-webkit-scrollbar-track {
   background: #f1f1f1;
-}
+  }
 
 ::-webkit-scrollbar-thumb {
   background: #888;

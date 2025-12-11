@@ -31,18 +31,14 @@ function RequestsListPage() {
   const request = {
     insured: 'نوره الخالد',
     nationalId: '١٢٣٤٥٦٧٨٩٠',
-    services: [
-      'تفويض مركبة',
-      'تجديد رخصة قيادة',
-      'إصدار سجل الأسرة',
-    ],
+    service: 'تفويض مركبة',
   };
 
   const handleAccept = () => {
     saveRequestToAmeenHistory({
       insured: request.insured,
       nationalId: request.nationalId,
-      services: request.services,
+      service: request.service,
     }, 'مقبول');
     
     setPopupMessage('تم قبول الطلب بنجاح');
@@ -58,7 +54,7 @@ function RequestsListPage() {
     saveRequestToAmeenHistory({
       insured: request.insured,
       nationalId: request.nationalId,
-      services: request.services,
+      service: request.service,
     }, 'مرفوض');
     
     setPopupMessage('تم رفض الطلب');
@@ -106,11 +102,7 @@ function RequestsListPage() {
               
               <div className="flex items-start">
                 <span className="text-sm font-semibold text-gray-600 min-w-[100px]">نوع الخدمة:</span>
-                <ul className="list-disc list-inside space-y-1.5 flex-1">
-                  {request.services.map((service, index) => (
-                    <li key={index} className="text-sm text-gray-800">{service}</li>
-                  ))}
-                </ul>
+                <span className="text-sm text-gray-800 font-medium">{request.service}</span>
               </div>
             </div>
 

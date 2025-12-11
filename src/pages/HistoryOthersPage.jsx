@@ -120,15 +120,9 @@ function HistoryOthersPage() {
                   </div>
                   <div>
                     <span className="text-sm font-medium text-gray-600">نوع الخدمة:</span>
-                    <ul className="list-disc list-inside mr-4 mt-1">
-                      {Array.isArray(request.services) ? (
-                        request.services.map((service, index) => (
-                          <li key={index} className="text-sm text-gray-800">{service}</li>
-                        ))
-                      ) : (
-                        <li className="text-sm text-gray-800">{request.serviceType || 'غير محدد'}</li>
-                      )}
-                    </ul>
+                    <span className="text-sm text-gray-800 mr-2">
+                      {request.service || request.serviceType || (Array.isArray(request.services) ? request.services[0] : 'غير محدد')}
+                    </span>
                   </div>
                 </div>
                 <span

@@ -44,9 +44,19 @@ function CreateRequestPage() {
   };
 
   const handleChange = (e) => {
+    let value = e.target.value;
+    
+    // للهوية الوطنية: السماح فقط بالأرقام والحد الأقصى 10 أرقام
+    if (e.target.name === 'nationalId') {
+      value = value.replace(/\D/g, ''); // إزالة أي شيء غير أرقام
+      if (value.length > 10) {
+        value = value.slice(0, 10); // الحد الأقصى 10 أرقام
+      }
+    }
+    
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]: value,
     });
   };
 
@@ -90,9 +100,11 @@ function CreateRequestPage() {
               name="nationalId"
               type="text"
               inputMode="numeric"
+              pattern="[0-9]*"
               value={formData.nationalId}
               onChange={handleChange}
               className="w-full px-4 py-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-[#1D6B4F] focus:border-[#1D6B4F] outline-none text-base bg-white transition-all"
+              maxLength="10"
               required
             />
           </div>
